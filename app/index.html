@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ghi chú - WA Assessment</title>
+<style>
+body{font-family:Segoe UI,Arial,sans-serif;max-width:720px;margin:32px auto;padding:0 16px;color:#222;background:#f5f7fa}
+h1{color:#1a3c6e}
+.card{background:#fff;border-radius:8px;padding:16px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+input,textarea{width:100%;padding:8px;margin:4px 0 10px;border:1px solid #ccd;border-radius:6px;box-sizing:border-box;font:inherit}
+button{background:#1a3c6e;color:#fff;border:0;padding:8px 16px;border-radius:6px;cursor:pointer}
+button.del{background:#b33}
+.meta{color:#777;font-size:12px}
+.err{background:#fde8e8;color:#a00;padding:10px;border-radius:6px;margin-bottom:12px}
+</style>
+</head>
+<body>
+<h1>Ghi chú</h1>
+<p class="meta">Phục vụ bởi instance: {{ instance }}</p>
+{% if error %}<div class="err">{{ error }}</div>{% endif %}
+<form class="card" method="post" action="/add">
+<input name="title" placeholder="Tiêu đề" maxlength="200" required>
+<textarea name="content" rows="3" placeholder="Nội dung"></textarea>
+<button type="submit">Thêm</button>
+</form>
+{% for n in notes %}
+<div class="card">
+<strong>{{ n.title }}</strong>
+<p>{{ n.content }}</p>
+<span class="meta">{{ n.created_at }}</span>
+<form method="post" action="/delete/{{ n.id }}" style="display:inline;float:right">
+<button class="del" type="submit">Xóa</button>
+</form>
+</div>
+{% endfor %}
+</body>
+</html>
