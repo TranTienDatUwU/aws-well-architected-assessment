@@ -67,7 +67,7 @@ Nhóm: Security & Compliance. Hệ thống đánh giá: ALB + ASG (EC2) + RDS My
 - Chưa có CloudWatch alarm, chưa có scaling policy.
 - Chưa bật ALB access logs.
 
-## Câu hỏi cần làm rõ với GVHD
+## Câu hỏi với thầy
 
 - Well-Architected Tool và Trusted Advisor trong Learner Lab hỗ trợ đến mức nào.
 - Có chấp nhận ghi nhận rủi ro "không dùng HTTPS" do không có domain/ACM hay không.
