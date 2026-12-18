@@ -15,4 +15,4 @@
 | 2 | 17/12/2026 | Võ Văn Duy | Tạo 3 Security Groups (wa-sg-alb, wa-sg-app, wa-sg-db), DB Subnet Group wa-dbsubnet-main và khởi tạo RDS MySQL wa-rds-main (db.t3.micro, Single-AZ, Private, tắt Enhanced Monitoring, chưa mã hóa KMS) | 2 | Không: tự cấu hình trên AWS Console |
 | 2 | 17/12/2026 | Võ Văn Duy | Dựng EC2 tạm tại wa-subnet-public-1a, đưa thư mục app/ lên bằng scp, chạy setup_ami.sh khởi tạo DB và service Flask/Gunicorn, đóng gói Custom AMI wa-ami-app-v1 rồi xóa EC2 tạm | 1.5 | Có: AI hỗ trợ xử lý lỗi cú pháp scp và kiểm tra quy trình đóng gói AMI, tự thao tác trên máy |
 | 2 | 17/12/2026 | Võ Văn Duy | Tạo Target Group wa-tg-app (/health), Launch Template wa-lt-app, Application Load Balancer wa-alb-main và Auto Scaling Group wa-asg-app (Min=1, Desired=2, Max=3) trên 2 AZ | 1.5 | Không: tự triển khai trên AWS Console |
-| 2 | 17/12/2026 | Võ Văn Duy | Kiểm thử thành phần (2 Targets Healthy, Terminate EC2 test ASG tự phục hồi, test chặn kết nối trực tiếp RDS cổng 3306 bằng PowerShell) | 1.5 | Không: tự kiểm thử và chụp bằng chứng |
+
