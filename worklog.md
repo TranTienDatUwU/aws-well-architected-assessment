@@ -16,3 +16,9 @@
 | 2 | 17/12/2026 | Võ Văn Duy | Dựng EC2 tạm tại wa-subnet-public-1a, đưa thư mục app/ lên bằng scp, chạy setup_ami.sh khởi tạo DB và service Flask/Gunicorn, đóng gói Custom AMI wa-ami-app-v1 rồi xóa EC2 tạm | 1.5 | Có: AI hỗ trợ xử lý lỗi cú pháp scp và kiểm tra quy trình đóng gói AMI, tự thao tác trên máy |
 | 2 | 17/12/2026 | Võ Văn Duy | Tạo Target Group wa-tg-app (/health), Launch Template wa-lt-app, Application Load Balancer wa-alb-main và Auto Scaling Group wa-asg-app (Min=1, Desired=2, Max=3) trên 2 AZ | 1.5 | Không: tự triển khai trên AWS Console |
 | 2 | 17/12/2026 | Võ Văn Duy | Kiểm thử thành phần (2 Targets Healthy, Terminate EC2 test ASG tự phục hồi, test chặn kết nối trực tiếp RDS cổng 3306 bằng PowerShell) | 1.5 | Không: tự kiểm thử và chụp bằng chứng |
+| 2 | 16-17/12/2026 | Trần Tiến Đạt | Hoàn thiện mã nguồn web Flask (trang chủ, đọc/ghi MySQL, /health, /health/db) và viết schema.sql | 2 | Có: AI hỗ trợ, em đọc hiểu và kiểm thử |
+| 2 | 17/12/2026 | Trần Tiến Đạt | Viết setup_ami.sh (cài thư viện, cấu hình kết nối RDS, service systemd + gunicorn tự khởi chạy), sửa lỗi cấu trúc thư mục templates do Duy phát hiện, push GitHub | 1 | Có: AI sinh bản nháp script, em kiểm tra và chỉnh theo kiến trúc nhóm |
+| 2 | 17/12/2026 | Trần Tiến Đạt | Phối hợp với Duy chạy script trên EC2 tạm, tạo Custom AMI và dựng ASG/ALB (trên tài khoản của Duy) | 2 | Có: AI hướng dẫn để chắc chắn từng bước , còn lại tự làm |
+| 2 | 17/12/2026 | Trần Tiến Đạt | Kiểm thử web qua DNS wa-alb-main: ALB chia tải 2 EC2 ở 2 AZ, thêm ghi chú vào RDS, /health và /health/db; lưu ảnh 17-20 | 1.5 | Không: tự thao tác |
+| 2 | 17-18/12/2026 | Trần Tiến Đạt | Cùng Duy kiểm thử ASG: scale-out 2 lên 3, scale-in về 2, terminate 1 EC2 để kiểm tra tự phục hồi; lưu ảnh 21-24 | 1.5 | Không: chỉ có nhờ AI xem có đúng không, còn lại tự thao tác |
+| 2 | 18/12/2026 | Trần Tiến Đạt | Tổng hợp bằng chứng, commit/push GitHub, viết báo cáo tiến độ tuần 2 | 2 |Không Có: tự tổng hợp |
