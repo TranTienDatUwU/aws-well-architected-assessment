@@ -21,3 +21,4 @@
 | 2 | 17/12/2026 | Trần Tiến Đạt | Kiểm thử web qua DNS wa-alb-main: ALB chia tải 2 EC2 ở 2 AZ, thêm ghi chú vào RDS, /health và /health/db; lưu ảnh 17-20 | 1.5 | Không: tự thao tác |
 | 2 | 17-18/12/2026 | Trần Tiến Đạt | Cùng Duy kiểm thử ASG: scale-out 2 lên 3, scale-in về 2, terminate 1 EC2 để kiểm tra tự phục hồi; lưu ảnh 21-24 | 1.5 | Không: chỉ có nhờ AI xem có đúng không, còn lại tự thao tác |
 | 2 | 18/12/2026 | Trần Tiến Đạt | Tổng hợp bằng chứng, commit/push GitHub, viết báo cáo tiến độ tuần 2 | 2 |Có : AI làm bản nháp, còn lại tự tổng hợp |
+| 3 | 24/12/2026 | Võ Văn Duy | Hoàn tất đánh giá Baseline (Before): xác minh AWS Trusted Advisor bị chặn quyền trên Learner Lab (400 AccessDeniedException), kiểm toán hạ tầng Before qua AWS CloudShell CLI (RDS, EBS, Security Groups) | 1 | Có: AI hỗ trợ chẩn đoán lỗi phân quyền Trusted Advisor và sinh bộ lệnh AWS CloudShell CLI kiểm toán, tự thao tác trên Console/CLI và kiểm tra kết quả |
