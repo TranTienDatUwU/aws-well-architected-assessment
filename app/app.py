@@ -1,23 +1,52 @@
 import os
+import json
+import boto3
 import pymysql
 from flask import Flask, render_template, request, redirect, url_for, jsonify
 
 app = Flask(__name__)
 
-DB_CONFIG = {
-    "host": os.environ.get("DB_HOST", "localhost"),
-    "user": os.environ.get("DB_USER", "admin"),
-    "password": os.environ.get("DB_PASSWORD", ""),
-    "database": os.environ.get("DB_NAME", "notesdb"),
-    "port": int(os.environ.get("DB_PORT", "3306")),
-    "cursorclass": pymysql.cursors.DictCursor,
-    "connect_timeout": 5,
-    "autocommit": True,
-}
+_credentials = {}
+
+
+def load_credentials():
+    if _credentials:
+        return _credentials
+    secret_name = os.environ["DB_SECRET_NAME"]
+    region = os.environ.get("AWS_REGION") or os.environ.get("AWS_DEFAULT_REGION") or "us-east-1"
+    client = boto3.client("secretsmanager", region_name=region)
+    data = json.loads(client.get_secret_value(SecretId=secret_name)["SecretString"])
+    _credentials.update(
+        host=data["host"],
+        user=data["username"],
+        password=data["password"],
+        database=data.get("dbname", "notesdb"),
+        port=int(data.get("port", 3306)),
+    )
+    return _credentials
+
+
+def connect(cfg):
+    return pymysql.connect(
+        host=cfg["host"],
+        user=cfg["user"],
+        password=cfg["password"],
+        database=cfg["database"],
+        port=cfg["port"],
+        cursorclass=pymysql.cursors.DictCursor,
+        connect_timeout=5,
+        autocommit=True,
+    )
 
 
 def get_conn():
-    return pymysql.connect(**DB_CONFIG)
+    try:
+        return connect(load_credentials())
+    except pymysql.err.OperationalError as exc:
+        if exc.args and exc.args[0] == 1045:
+            _credentials.clear()
+            return connect(load_credentials())
+        raise
 
 
 def init_db():
@@ -50,7 +79,7 @@ def health_db():
         with conn.cursor() as cur:
             cur.execute("SELECT 1")
         conn.close()
-        return jsonify(status="ok", database="up"), 200
+        return jsonify(status="ok", database="up", config_source="secrets-manager"), 200
     except Exception:
         return jsonify(status="error", database="down"), 503
 

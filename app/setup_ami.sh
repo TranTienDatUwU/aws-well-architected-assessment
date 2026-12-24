@@ -1,11 +1,11 @@
 #!/bin/bash
 set -e
-if [ "$#" -ne 2 ]; then
-  echo "Usage: bash setup_ami.sh <RDS_ENDPOINT> <DB_PASSWORD>"
+if [ "$#" -lt 1 ] || [ "$#" -gt 2 ]; then
+  echo "Usage: bash setup_ami.sh <SECRET_NAME> [AWS_REGION]"
   exit 1
 fi
-RDS_ENDPOINT="$1"
-DB_PASSWORD="$2"
+SECRET_NAME="$1"
+AWS_REGION="${2:-us-east-1}"
 SRC="$(cd "$(dirname "$0")" && pwd)"
 
 sudo dnf install -y python3-pip mariadb105
@@ -14,11 +14,14 @@ sudo mkdir -p /opt/app
 sudo cp -r "$SRC/app.py" "$SRC/templates" "$SRC/requirements.txt" /opt/app/
 sudo pip3 install -r /opt/app/requirements.txt
 
+SECRET_JSON=$(aws secretsmanager get-secret-value --secret-id "$SECRET_NAME" --region "$AWS_REGION" --query SecretString --output text)
+DB_HOST=$(echo "$SECRET_JSON" | python3 -c "import sys,json; print(json.load(sys.stdin)['host'])")
+DB_USER=$(echo "$SECRET_JSON" | python3 -c "import sys,json; print(json.load(sys.stdin)['username'])")
+DB_PASSWORD=$(echo "$SECRET_JSON" | python3 -c "import sys,json; print(json.load(sys.stdin)['password'])")
+
 sudo tee /etc/notesapp.env > /dev/null << ENV
-DB_HOST=$RDS_ENDPOINT
-DB_USER=admin
-DB_PASSWORD=$DB_PASSWORD
-DB_NAME=notesdb
+DB_SECRET_NAME=$SECRET_NAME
+AWS_REGION=$AWS_REGION
 ENV
 sudo chmod 600 /etc/notesapp.env
 
@@ -49,13 +52,21 @@ RestartSec=3
 WantedBy=multi-user.target
 UNIT
 
-sudo systemctl daemon-reload
-sudo systemctl enable --now notesapp
+rpm -q amazon-ssm-agent > /dev/null 2>&1 || sudo dnf install -y amazon-ssm-agent
+sudo systemctl enable --now amazon-ssm-agent
 
-MYSQL_PWD="$DB_PASSWORD" mysql -h "$RDS_ENDPOINT" -u admin < "$SRC/schema.sql"
+sudo systemctl daemon-reload
+sudo systemctl enable notesapp
+sudo systemctl restart notesapp
+
+MYSQL_PWD="$DB_PASSWORD" mysql -h "$DB_HOST" -u "$DB_USER" < "$SRC/schema.sql"
 
 sleep 3
-echo "health:    $(curl -s -o /dev/null -w '%{http_code}' http://localhost:8080/health)"
-echo "health/db: $(curl -s -o /dev/null -w '%{http_code}' http://localhost:8080/health/db)"
-systemctl is-enabled notesapp
-systemctl is-active notesapp
+echo "----- KET QUA -----"
+echo "health:         $(curl -s -o /dev/null -w '%{http_code}' http://localhost:8080/health)"
+echo "health/db:      $(curl -s http://localhost:8080/health/db)"
+echo "notesapp:       $(systemctl is-enabled notesapp) / $(systemctl is-active notesapp)"
+echo "amazon-ssm-agent: $(systemctl is-active amazon-ssm-agent)"
+echo "----- /etc/notesapp.env -----"
+sudo cat /etc/notesapp.env
+echo "So dong chua 'password': $(sudo grep -ci password /etc/notesapp.env || true)"
