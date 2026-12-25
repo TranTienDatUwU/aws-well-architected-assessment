@@ -19,7 +19,7 @@
 | 2 | 17/12/2026 | Trần Tiến Đạt | Viết setup_ami.sh (cài thư viện, cấu hình kết nối RDS, service systemd + gunicorn tự khởi chạy), sửa lỗi cấu trúc thư mục templates do Duy phát hiện, push GitHub | 1 | Có: AI sinh bản nháp script, em kiểm tra và chỉnh theo kiến trúc nhóm |
 | 2 | 17/12/2026 | Trần Tiến Đạt | Phối hợp với Duy chạy script trên EC2 tạm, tạo Custom AMI và dựng ASG/ALB (trên tài khoản của Duy) | 2 | Có: AI hướng dẫn để chắc chắn từng bước , còn lại tự làm |
 | 2 | 17/12/2026 | Trần Tiến Đạt | Kiểm thử web qua DNS wa-alb-main: ALB chia tải 2 EC2 ở 2 AZ, thêm ghi chú vào RDS, /health và /health/db; lưu ảnh 17-20 | 1.5 | Không: tự thao tác |
-| 2 | 17-18/12/2026 | Trần Tiến Đạt | Cùng Duy kiểm thử ASG: scale-out 2 lên 3, scale-in về 2, terminate 1 EC2 để kiểm tra tự phục hồi; lưu ảnh 21-24 | 1.5 | Không: chỉ có nhờ AI xem có đúng không, còn lại tự thao tác |
+| 2 | 17-18/12/2026 | Trần Tiến Đạt | Cùng Duy kiểm thử ASG: scale-out 2 lên 3, scale-in về 2, terminate 1 EC2 để kiểm tra tự phục hồi; lưu ảnh 21-24 | 1.5 | Không: chỉ có nhờ AI xem có đúng không, còn lại tự thao tác|
 | 2 | 18/12/2026 | Trần Tiến Đạt | Tổng hợp bằng chứng, commit/push GitHub, viết báo cáo tiến độ tuần 2 | 2 |Có : AI làm bản nháp, còn lại tự tổng hợp |
 
 | 3 | 24/12/2026 | Trần Tiến Đạt | Tạo workload wa-assessment-baseline trên AWS Well-Architected Tool (0298-8235-4272), đánh giá 6 trụ cột mốc Before, lưu Milestone Before-Baseline, chụp ảnh 25 và xuất wa-report-before.pdf | 2 | Có: AI hỗ trợ giải thích tiêu chí câu hỏi Well-Architected, tự thao tác trên Console |
