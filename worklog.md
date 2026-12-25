@@ -32,6 +32,7 @@
 |3|25/12/2026|Võ Văn Duy|Tạo AWS CloudTrail wa-trail-main ghi Management events vào S3 bucket wa-cloudtrail-logs-vanduy-905418452566, kiểm tra S3 Block Public Access và xác minh file log .json.gz ghi thành công trong S3|1|Có: AI hỗ trợ lưu ý giới hạn CloudTrail trên Learner Lab, tự thao tác trên Console và chụp bằng chứng|
 |3|25/12/2026|Võ Văn Duy|Soạn template CloudFormation (iac/wa-architecture.yaml) đóng gói kiến trúc 3 tầng chuẩn Learner Lab (dùng prefix riêng wa-cfn, LabInstanceProfile, Engine mysql, mã hóa KMS EBS/RDS, Automated Backups 7 ngày); chạy thử tạo Stack wa-cfn-test đạt CREATE\_COMPLETE, kiểm tra tài nguyên và Outputs rồi xóa sạch Stack đạt DELETE\_COMPLETE|2.5|Có: AI hỗ trợ sinh khung template CloudFormation YAML và rà soát ràng buộc Learner Lab, tự đọc hiểu, triển khai kiểm thử trên Console và chụp bằng chứng|
 |3|25/12/2026|Võ Văn Duy|Chạy lại bộ lệnh kiểm toán AWS CloudShell CLI mốc After đối chiếu trực tiếp với mốc Before|1|Có: AI hỗ trợ đối chiếu bộ lệnh CloudShell CLI Audit khớp mốc Before, tự chụp bằng chứng chứng minh|
-
+| 3 | 25/12/2026 | Trần Tiến Đạt | Kiểm duyệt, chuẩn hóa tên file và push 8 ảnh bằng chứng Secrets Manager tags (04b) và Cải tiến 5 (14-18c); rà soát toàn bộ repo và bằng chứng After từ Duy (01-23, iac/wa-architecture.yaml) | 1 | Có: AI hỗ trợ rà soát chất lượng ảnh bằng chứng và kiểm tra đầy đủ file trên GitHub | 
+| 3 | 25/12/2026 | Trần Tiến Đạt | Rà soát lại toàn bộ High-risk Improvement plan và cập nhật 6 trụ cột trên AWS Well-Architected Tool (+10 best practices thực tế trên SEC/OPS/REL/COST), lưu Milestone After-Improved-v2, chụp ảnh 24-25, xuất wa-report-after.pdf và gắn tag v0.2-after | 1.5 | Có: AI hỗ trợ đối chiếu câu hỏi Well-Architected với bằng chứng thực tế, tự thao tác trên Console |
 
 
