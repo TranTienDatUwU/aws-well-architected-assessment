@@ -34,5 +34,13 @@
 |3|25/12/2026|Võ Văn Duy|Chạy lại bộ lệnh kiểm toán AWS CloudShell CLI mốc After đối chiếu trực tiếp với mốc Before|1|Có: AI hỗ trợ đối chiếu bộ lệnh CloudShell CLI Audit khớp mốc Before, tự chụp bằng chứng chứng minh|
 | 3 | 25/12/2026 | Trần Tiến Đạt | Kiểm duyệt, chuẩn hóa tên file và push 8 ảnh bằng chứng Secrets Manager tags (04b) và Cải tiến 5 (14-18c); rà soát toàn bộ repo và bằng chứng After từ Duy (01-23, iac/wa-architecture.yaml) | 1 | Có: AI hỗ trợ rà soát chất lượng ảnh bằng chứng và kiểm tra đầy đủ file trên GitHub | 
 | 3 | 25/12/2026 | Trần Tiến Đạt | Rà soát lại toàn bộ High-risk Improvement plan và cập nhật 6 trụ cột trên AWS Well-Architected Tool (+10 best practices thực tế trên SEC/OPS/REL/COST), lưu Milestone After-Improved-v2, chụp ảnh 24-25, xuất wa-report-after.pdf và gắn tag v0.2-after | 1.5 | Có: AI hỗ trợ đối chiếu câu hỏi Well-Architected với bằng chứng thực tế, tự thao tác trên Console |
-
-
+|4|30/12/2026|Trần Tiến Đạt|Làm slide báo cáo cuối kỳ|2.5|Có: AI hỗ trợ soạn nội dung, tự chèn ảnh và kiểm tra|
+|4|31/12/2026|Trần Tiến Đạt|Kiểm thử E2E web và WAF qua wa-alb-main (thêm/xóa ghi chú, /health/db, waf_test.ps1), lưu ảnh after/27|1.5|Không: tự kiểm thử|
+|4|01/01/2027|Trần Tiến Đạt|Biên tập, tổng hợp báo cáo cuối kỳ và kiểm tra số liệu|2|Có: AI hỗ trợ rà soát nội dung|
+|4|01/01/2027|Trần Tiến Đạt|Quay video demo phần của Đạt|1.5|Không|
+|4|01/01/2027|Trần Tiến Đạt|Ghép và biên tập video demo|1.5|Không: tự làm|
+|4|30/12/2026|Võ Văn Duy|Viết phần hạ tầng, các cải tiến và kiểm toán CloudShell CLI trong báo cáo cuối kỳ|3.5|Có: AI hỗ trợ soạn nháp, tự đối chiếu với bằng chứng|
+|4|31/12/2026|Võ Văn Duy|Khởi động lại hạ tầng theo thứ tự phụ thuộc, kiểm toán CloudShell CLI xác nhận 6 cải tiến, chụp ảnh after/26|2|Không: tự thao tác|
+|4|31/12/2026|Võ Văn Duy|Cập nhật 2 sơ đồ kiến trúc Baseline/Target và push lên GitHub|0.5|Không: tự làm|
+|4|31/12/2026|Võ Văn Duy|Phối hợp kiểm thử E2E, kiểm tra CloudWatch và Auto Scaling|1|Không: tự thao tác|
+|4|01/01/2027|Võ Văn Duy|Quay video demo phần của Duy|2|Không|
